@@ -6,7 +6,7 @@
 
 一张版头两三样东西，其中一样正对另一样做点什么：两只喜鹊隔着一处空，脸对着脸；天蛾的舌头刚好够到花蜜；一碗热汤的气绕过去，在王座上坐成一朵云。没有背景，东西直接落在书页上，纸露出大半，跟题目和正文放在一起看。
 
-[![故事书翻到一页，版头一笔一笔画出来](docs/demo/storybook.webp)](docs/demo/storybook.mp4)
+[![故事书翻到一页，版头一笔一笔画出来](docs/demo/storybook.webp)](https://github.com/marikagura/akira-atelier/raw/main/tale-headpiece/docs/demo/storybook.mp4)
 
 点图看整支（一分钟，无声）：书翻过五篇，每一篇的版头都在页上一笔一笔画出来。画面里落下的笔就是引擎交给油画笔的那几千笔；翻页和镜头是另做的，不在这个仓里。
 
