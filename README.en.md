@@ -4,13 +4,13 @@
 
 Skills for painting in code, one way of painting each. Let your AI read one, and it can paint that way.
 
-All the samples here were painted by Claude.
+All the samples here were painted by Claude, with no image model and no picture underneath.
 
 ## [Headpieces for stories](./tale-headpiece/)
 
 ![A storybook turns to a page and its headpiece is painted stroke by stroke](tale-headpiece/docs/demo/storybook.webp)
 
-Small oil paintings, as if cut from an old plate book. Thick paint with every stroke showing, a long Art Nouveau line, Rococo pink and gold. Wherever the story takes place, it borrows the old craft of that place.
+Small oil paintings, like the plates in an old picture book. Thick paint with every stroke showing, a long Art Nouveau line, Rococo pink and gold. Wherever the story takes place, it borrows the old craft of that place.
 
 ![Six headpieces](tale-headpiece/docs/samples/six.jpg)
 
