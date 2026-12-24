@@ -75,7 +75,7 @@ async function waitActivePort(dir, proc, deadline) {
 export async function renderCanvas({ code, width, height, seed = 1, timeoutMs = CANVAS_TIMEOUT_MS, onBlocked } = {}) {
   const t0 = Date.now();
   const deadline = t0 + timeoutMs;
-  const dir = mkdtempSync(join(tmpdir(), "tale-headpiece-chrome-"));
+  const dir = mkdtempSync(join(tmpdir(), "impasto-chrome-"));
   const proc = spawn(
     findChrome(),
     [

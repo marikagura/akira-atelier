@@ -6,13 +6,13 @@
 
 本仓的例子都是 Claude 画的，没有用生图模型，也没垫图。
 
-## [故事版头](./tale-headpiece/)
+## [厚油彩](./impasto/)
 
-![故事书翻到一页，版头一笔一笔画出来](tale-headpiece/docs/demo/storybook.webp)
+![故事书翻到一页，版头一笔一笔画出来](impasto/docs/demo/storybook.webp)
 
-旧图册插图那样的小油画。厚油彩，一笔看得见一笔；新艺术的长弯线，洛可可的粉和金。故事在哪儿，就用哪儿的老手艺。
+故事书的版头就是用它画的。旧图册插图那样的小油画，颜料堆得厚，一笔看得见一笔；新艺术的长弯线，洛可可的粉和金。故事在哪儿，就用哪儿的老手艺。
 
-![六张版头](tale-headpiece/docs/samples/six.jpg)
+![六张版头](impasto/docs/samples/six.jpg)
 
 <a id="specimen"></a>
 
@@ -32,14 +32,14 @@
 读 https://github.com/marikagura/akira-atelier 里的 specimen，照它的画法给我画一把旧钥匙
 ```
 
-要画故事版头，把 `specimen` 换成 `tale-headpiece`。贴几行日记，或者只给一个题目，都行。
+要画厚油彩的，把 `specimen` 换成 `impasto`。贴几行日记，或者只给一个题目，都行。
 
 想让它一直会，把文件夹放进它的 skills 目录，很多工具认 `~/.agents/skills/`：
 
 ```bash
 git clone https://github.com/marikagura/akira-atelier
 mkdir -p ~/.agents/skills
-cp -r akira-atelier/tale-headpiece akira-atelier/specimen ~/.agents/skills/
+cp -r akira-atelier/impasto akira-atelier/specimen ~/.agents/skills/
 ```
 
 Claude Code 也可以一行装：`/plugin install specimen --marketplace marikagura/akira-atelier`

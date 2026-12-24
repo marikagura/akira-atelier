@@ -6,13 +6,13 @@ Skills for painting in code, one way of painting each. Let your AI read one, and
 
 All the samples here were painted by Claude, with no image model and no picture underneath.
 
-## [Headpieces for stories](./tale-headpiece/)
+## [Impasto](./impasto/)
 
-![A storybook turns to a page and its headpiece is painted stroke by stroke](tale-headpiece/docs/demo/storybook.webp)
+![A storybook turns to a page and its headpiece is painted stroke by stroke](impasto/docs/demo/storybook.webp)
 
-Small oil paintings, like the plates in an old picture book. Thick paint with every stroke showing, a long Art Nouveau line, Rococo pink and gold. Wherever the story takes place, it borrows the old craft of that place.
+Made for the headpieces of a storybook. Small oil paintings, like the plates in an old picture book, with the paint laid on thick and every stroke showing; a long Art Nouveau line, Rococo pink and gold. Wherever the story takes place, it borrows the old craft of that place.
 
-![Six headpieces](tale-headpiece/docs/samples/six.jpg)
+![Six headpieces](impasto/docs/samples/six.jpg)
 
 <a id="specimen"></a>
 
@@ -32,14 +32,14 @@ Give this line to your AI. Any that can read files and run commands will do:
 Read the specimen folder in https://github.com/marikagura/akira-atelier and draw me an old key in that style
 ```
 
-For a story headpiece, change `specimen` to `tale-headpiece`. A few lines from a diary, or just a subject, is enough.
+For thick oil paint, change `specimen` to `impasto`. A few lines from a diary, or just a subject, is enough.
 
 To keep them for good, put the folders in your tool's skills directory. Many tools read `~/.agents/skills/`:
 
 ```bash
 git clone https://github.com/marikagura/akira-atelier
 mkdir -p ~/.agents/skills
-cp -r akira-atelier/tale-headpiece akira-atelier/specimen ~/.agents/skills/
+cp -r akira-atelier/impasto akira-atelier/specimen ~/.agents/skills/
 ```
 
 In Claude Code there is also a one-liner: `/plugin install specimen --marketplace marikagura/akira-atelier`

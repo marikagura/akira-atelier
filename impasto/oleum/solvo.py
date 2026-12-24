@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def _lib():
     """kuw.c 头一次用的时候编一份，放在 ~/Library/Caches，改过再编。"""
-    c = os.path.join(HERE, "kuw.c"); d = os.path.expanduser("~/Library/Caches/tale-headpiece"); o = os.path.join(d, "kuw.dylib")
+    c = os.path.join(HERE, "kuw.c"); d = os.path.expanduser("~/Library/Caches/impasto"); o = os.path.join(d, "kuw.dylib")
     if not os.path.exists(o) or os.path.getmtime(o) < os.path.getmtime(c): os.makedirs(d, exist_ok=True); subprocess.run(["clang", "-arch", "x86_64", "-arch", "arm64", "-O3", "-ffast-math", "-shared", "-o", o, c], check=True)
     return ctypes.CDLL(o)
 

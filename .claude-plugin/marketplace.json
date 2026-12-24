@@ -10,9 +10,9 @@
   },
   "plugins": [
     {
-      "name": "tale-headpiece",
-      "description": "给故事画版头：两三样东西，厚油彩，直接落在书页上。Oil-painted headpieces for stories.",
-      "source": "./tale-headpiece",
+      "name": "impasto",
+      "description": "厚油彩的小画，给故事画版头：两三样东西，直接落在书页上。Small pictures in thick oil paint, for the head of a story.",
+      "source": "./impasto",
       "strict": false,
       "license": "MIT",
       "skills": [
@@ -23,6 +23,16 @@
       "name": "specimen",
       "description": "旧博物图版的画法：细轮廓、顺形的刻线、点刻，薄薄一层淡彩。Engraved line and colour wash, in the way of old natural-history plates.",
       "source": "./specimen",
+      "strict": false,
+      "license": "MIT",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "tale-headpiece",
+      "description": "impasto 的旧名字。The former name of impasto.",
+      "source": "./impasto",
       "strict": false,
       "license": "MIT",
       "skills": [
