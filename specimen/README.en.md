@@ -12,7 +12,7 @@ A cabinet of specimens; one jar is picked, its plate is drawn on the spot, and t
 
 ## The style
 
-Plates, as if cut from an old natural-history book.
+Plates like the ones in an old natural-history book.
 
 The ground is always the same: a fine outline, slightly heavier on the shaded side; hatching that only crosses in the darkest places; a small shadow of level lines underneath. The material decides the cut. Wood follows its grain, cloth is warp and weft, fur is short tufts, stone is stippled, metal sets its brightest patch right against its darkest band, and glass is barely cut at all: its edges and reflections do the work. One piece or a whole cabinet, it should read as the same hand.
 
