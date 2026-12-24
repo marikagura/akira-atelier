@@ -158,9 +158,9 @@ def _strip(a): return kuwahara(*a[:3], R=a[3])
 
 def solve(im, R=2.6, mix=.72, n=8):
     """把笔里一根根的丝化开一点，留下一块一块的颜色。"""
-    from concurrent.futures import ProcessPoolExecutor
+    from concurrent.futures import ThreadPoolExecutor
     a = np.asarray(im, np.float32) / 255; al = a[..., 3]; i = ndi.distance_transform_edt(al < .05, return_distances=False, return_indices=True); c = a[..., :3][i[0], i[1]]; ys, xs = np.nonzero(al > .02); y0, y1, x0, x1 = max(0, ys.min() - 12), ys.max() + 12, max(0, xs.min() - 12), xs.max() + 12; q = c[y0:y1, x0:x1]; th, an = tensor(q, 1.2, 4.0); w = q.shape[1]; e = np.linspace(0, w, n + 1).astype(int); pad = int(R * 1.6) + 4; J = [(max(0, e[j] - pad), min(w, e[j + 1] + pad)) for j in range(n)]
-    with ProcessPoolExecutor(n) as ex: r = list(ex.map(_strip, [(q[:, s:t], th[:, s:t], an[:, s:t], R) for s, t in J]))
+    with ThreadPoolExecutor(n) as ex: r = list(ex.map(_strip, [(q[:, s:t], th[:, s:t], an[:, s:t], R) for s, t in J]))
     k = np.concatenate([r[j][:, e[j] - J[j][0]:e[j + 1] - J[j][0]] for j in range(n)], 1); c = c.copy(); c[y0:y1, x0:x1] = q * (1 - mix) + k * mix; return Image.fromarray((np.dstack([c, al]).clip(0, 1) * 255 + .5).astype(np.uint8), "RGBA")
 
 

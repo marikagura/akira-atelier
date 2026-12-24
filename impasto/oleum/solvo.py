@@ -1,4 +1,4 @@
-"""化开笔丝，快的那一份：算法跟 ictus.solve 一样，里头那一圈用 C 走 (kuw.c)。"""
+"""化开笔丝，快的那一份：算法跟 ictus.solve 一样，里头那一圈用 C 走 (kuw.c)。编不出来的机器走 ictus.solve，慢几秒。"""
 import ctypes
 import math
 import os
@@ -11,19 +11,23 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ictus import kuwahara, tensor
+from ictus import solve, tensor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def _lib():
-    """kuw.c 头一次用的时候编一份，放在 ~/Library/Caches，改过再编。"""
+    """kuw.c 头一次用的时候编一份，放在 ~/Library/Caches，改过再编。只在 Mac 上编；别的系统、没有 clang 的时候回 None。"""
+    if sys.platform != "darwin": return None
     c = os.path.join(HERE, "kuw.c"); d = os.path.expanduser("~/Library/Caches/impasto"); o = os.path.join(d, "kuw.dylib")
-    if not os.path.exists(o) or os.path.getmtime(o) < os.path.getmtime(c): os.makedirs(d, exist_ok=True); subprocess.run(["clang", "-arch", "x86_64", "-arch", "arm64", "-O3", "-ffast-math", "-shared", "-o", o, c], check=True)
+    if not os.path.exists(o) or os.path.getmtime(o) < os.path.getmtime(c): os.makedirs(d, exist_ok=True); subprocess.run(["clang", "-arch", "x86_64", "-arch", "arm64", "-O3", "-ffast-math", "-shared", "-o", o, c], check=True, capture_output=True)
     return ctypes.CDLL(o)
 
 
-L = _lib(); L.init(); FP = ctypes.POINTER(ctypes.c_float); L.kuw.argtypes = [FP, FP, FP, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_float, ctypes.c_int, ctypes.c_int, FP]
+try: L = _lib()
+except (OSError, subprocess.CalledProcessError): L = None
+FP = ctypes.POINTER(ctypes.c_float)
+if L: L.init(); L.kuw.argtypes = [FP, FP, FP, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_float, ctypes.c_int, ctypes.c_int, FP]
 
 
 def kuw(c, th, an, R, n=6):
@@ -33,4 +37,5 @@ def kuw(c, th, an, R, n=6):
 
 
 def solvo(im, R=2.6, mix=.72, n=6):
+    if L is None: print("没有 C 编译器，这一步走纯 Python，慢几秒"); return solve(im, R, mix)
     a = np.asarray(im, np.float32) / 255; al = a[..., 3]; i = ndi.distance_transform_edt(al < .05, return_distances=False, return_indices=True); c = a[..., :3][i[0], i[1]]; ys, xs = np.nonzero(al > .02); y0, y1, x0, x1 = max(0, ys.min() - 12), ys.max() + 12, max(0, xs.min() - 12), xs.max() + 12; q = c[y0:y1, x0:x1]; th, an = tensor(q, 1.2, 4.0); k = kuw(q, th, an, R, n); c = c.copy(); c[y0:y1, x0:x1] = q * (1 - mix) + k * mix; return Image.fromarray((np.dstack([c, al]).clip(0, 1) * 255 + .5).astype(np.uint8), "RGBA")

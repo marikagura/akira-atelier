@@ -31,7 +31,7 @@ sys.path.insert(0, HERE)
 from config import COUNT_FROM, DRAW_FRAME  # noqa: E402
 
 FONTS_DIR = os.path.join(REPO, "fonts")          # 放自己的 .ttf 的地方（gitignored，仓库不带字体文件）
-_CHROME_CANDIDATES = [os.environ.get("CHROME_BIN"), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"]
+_CHROME_CANDIDATES = [os.environ.get("CHROME_BIN"), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium", "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge", "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/snap/bin/chromium", "/usr/bin/microsoft-edge", "C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"]
 CHROME = next((p for p in _CHROME_CANDIDATES if p and os.path.exists(p)), None)
 DIES = dict(paper="linear-gradient(#FCF5EC,#F8EBE0 52%,#F3E1D6)", bloom="236,177,193,.46", bloom0="236,177,193,0", grain="58,48,34,.028", hair="201,177,132,.38", gilt="#A8811F", head="#8E7F6F", sub="#33291F", body="#3F362A", mat="251,247,238,.55", ink=[("#A34B62", "#7E3247"), ("#B8922E", "#8A6A18"), ("#C48099", "#A15E77"), ("#77644A", "#574734")])
 NOX = dict(paper="linear-gradient(#231B12,#1A1309)", bloom="150,116,190,.26", bloom0="150,116,190,0", grain="235,222,196,.03", hair="214,196,160,.18", gilt="#E7A2BC", head="#9A8EA6", sub="#EFE7DA", body="#D8D0C4", mat="226,214,190,.94", ink=[("#D4758C", "#A34B62"), ("#E7BF5D", "#B8922E"), ("#F4ABC6", "#C48099"), ("#A38F73", "#77644A")])
