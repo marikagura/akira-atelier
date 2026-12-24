@@ -41,13 +41,15 @@ node scripts/draw.mjs examples/pebble.mjs
 
 新画一件，从 `examples/pebble.mjs` 抄起，二十来行。
 
-## 当作 skill 用
+## 给 AI 用
+
+把这个文件夹给你的 AI，让它先读 `SKILL.md`，再说要画什么。能读文件、能跑命令的都行。
+
+想让它一直会，放进它的 skills 目录，很多工具认 `~/.agents/skills/`：
 
 ```bash
-ln -s "$PWD" ~/.claude/skills/specimen
+mkdir -p ~/.agents/skills && cp -r . ~/.agents/skills/specimen
 ```
-
-然后在 Claude Code 里说要画什么，或者 `/specimen`。
 
 一句随口的话也接得住：「画只猫」「来杯奶茶，要好看」「画个夏天」。没点名的，它会挑一样东西替你定，再告诉你还能换什么。
 

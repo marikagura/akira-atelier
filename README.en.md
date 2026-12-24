@@ -2,7 +2,9 @@
 
 > 中文: [README.md](./README.md)
 
-Skills for painting in code, one way of painting each. For Claude Code; they also run on their own.
+Skills for painting in code, one way of painting each. Let your AI read one, and it can paint that way.
+
+All the samples here were painted by Claude.
 
 ## [Headpieces for stories](./tale-headpiece/)
 
@@ -22,13 +24,24 @@ The way of old natural-history plates. An outline first, a thin wash of colour, 
 
 ![Ten examples](specimen/assets/examples.png)
 
-## Install
+## How to use
+
+Give this line to your AI. Any that can read files and run commands will do:
 
 ```
-/plugin install tale-headpiece --marketplace marikagura/akira-atelier
-/plugin install specimen --marketplace marikagura/akira-atelier
+Read the specimen folder in https://github.com/marikagura/akira-atelier and draw me an old key in that style
 ```
 
-Then just say what to paint. A few lines of a diary will do, or only a title.
+For a story headpiece, change `specimen` to `tale-headpiece`. A few lines from a diary, or just a subject, is enough.
+
+To keep them for good, put the folders in your tool's skills directory. Many tools read `~/.agents/skills/`:
+
+```bash
+git clone https://github.com/marikagura/akira-atelier
+mkdir -p ~/.agents/skills
+cp -r akira-atelier/tale-headpiece akira-atelier/specimen ~/.agents/skills/
+```
+
+In Claude Code there is also a one-liner: `/plugin install specimen --marketplace marikagura/akira-atelier`
 
 Code [MIT](LICENSE), images and films [CC BY-NC 4.0](LICENSE-ART).

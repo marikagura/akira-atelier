@@ -41,13 +41,15 @@ This writes a day and a night version (SVG and PNG) and a side-by-side preview t
 
 To draw something new, start from `examples/pebble.mjs`. It is a little over twenty lines.
 
-## As a skill
+## Use it with your AI
+
+Give this folder to your AI, have it read `SKILL.md` first, then say what to draw. Any that can read files and run commands will do. The skill and its references are in Chinese.
+
+To keep it for good, put it in your tool's skills directory. Many tools read `~/.agents/skills/`:
 
 ```bash
-ln -s "$PWD" ~/.claude/skills/specimen
+mkdir -p ~/.agents/skills && cp -r . ~/.agents/skills/specimen
 ```
-
-Then tell Claude Code what to draw, or type `/specimen`. The skill and its references are in Chinese. Claude reads them either way.
 
 A casual line is enough: "draw a cat", "a bubble tea, make it pretty", "draw me summer". When no object is named, it picks one for you and says what else it could have been.
 
