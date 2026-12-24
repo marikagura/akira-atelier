@@ -14,19 +14,19 @@ Small oil paintings, as if cut from an old plate book. Thick paint with every st
 
 <a id="specimen"></a>
 
-## [Burin and wash](./burin-and-wash/)
+## [Specimen plates](./specimen/)
 
-<img src="burin-and-wash/docs/demo/six.webp" width="420" alt="A cabinet of specimens; one jar is picked and drawn on the spot">
+<img src="specimen/docs/demo/six.webp" width="420" alt="A cabinet of specimens; one jar is picked and drawn on the spot">
 
 The way of old natural-history plates. An outline first, a thin wash of colour, then line after engraved line that follows the form.
 
-![Ten examples](burin-and-wash/assets/examples.png)
+![Ten examples](specimen/assets/examples.png)
 
 ## Install
 
 ```
 /plugin install tale-headpiece --marketplace marikagura/akira-atelier
-/plugin install burin-and-wash --marketplace marikagura/akira-atelier
+/plugin install specimen --marketplace marikagura/akira-atelier
 ```
 
 Then just say what to paint. A few lines of a diary will do, or only a title.

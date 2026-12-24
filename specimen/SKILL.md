@@ -1,5 +1,5 @@
 ---
-name: burin-and-wash
+name: specimen
 description: 用代码画「刻线加淡彩」的器物图：铜版画那种会变粗细的刻线、顺着形走的排线、点刻、一层薄彩，昼夜各一版，出 SVG 和 PNG。画单件的东西（标本、器物、果子、矿石、贝壳、卡片插图、一套图标），而且要整套看着是同一只手画的，就用它。触发词：标本图鉴、铜版画、版画风、刻线淡彩、老博物志插图、标本图版；engraving, line and wash, crosshatching, vintage natural-history / specimen plate illustration。照片感的渲染、人像、大场景不归它管。
 ---
 

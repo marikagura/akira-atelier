@@ -1,4 +1,4 @@
-# burin-and-wash · 标本图鉴
+# specimen · 标本图鉴
 
 > English: [README.en.md](./README.en.md)
 
@@ -33,7 +33,7 @@
 ## 快速开始
 
 ```bash
-git clone https://github.com/marikagura/akira-atelier && cd akira-atelier/burin-and-wash
+git clone https://github.com/marikagura/akira-atelier && cd akira-atelier/specimen
 node scripts/draw.mjs examples/pebble.mjs
 ```
 
@@ -44,10 +44,10 @@ node scripts/draw.mjs examples/pebble.mjs
 ## 当作 skill 用
 
 ```bash
-ln -s "$PWD" ~/.claude/skills/burin-and-wash
+ln -s "$PWD" ~/.claude/skills/specimen
 ```
 
-然后在 Claude Code 里说要画什么，或者 `/burin-and-wash`。
+然后在 Claude Code 里说要画什么，或者 `/specimen`。
 
 一句随口的话也接得住：「画只猫」「来杯奶茶，要好看」「画个夏天」。没点名的，它会挑一样东西替你定，再告诉你还能换什么。
 

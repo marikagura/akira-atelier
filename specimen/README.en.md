@@ -1,4 +1,4 @@
-# burin-and-wash · 标本图鉴
+# specimen · 标本图鉴
 
 > 中文: [README.md](./README.md)
 
@@ -33,7 +33,7 @@ There is no prompt-to-image model here. Whoever draws (usually an agent that can
 ## Quick start
 
 ```bash
-git clone https://github.com/marikagura/akira-atelier && cd akira-atelier/burin-and-wash
+git clone https://github.com/marikagura/akira-atelier && cd akira-atelier/specimen
 node scripts/draw.mjs examples/pebble.mjs
 ```
 
@@ -44,10 +44,10 @@ To draw something new, start from `examples/pebble.mjs`. It is a little over twe
 ## As a skill
 
 ```bash
-ln -s "$PWD" ~/.claude/skills/burin-and-wash
+ln -s "$PWD" ~/.claude/skills/specimen
 ```
 
-Then tell Claude Code what to draw, or type `/burin-and-wash`. The skill and its references are in Chinese. Claude reads them either way.
+Then tell Claude Code what to draw, or type `/specimen`. The skill and its references are in Chinese. Claude reads them either way.
 
 A casual line is enough: "draw a cat", "a bubble tea, make it pretty", "draw me summer". When no object is named, it picks one for you and says what else it could have been.
 

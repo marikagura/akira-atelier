@@ -20,9 +20,9 @@
       ]
     },
     {
-      "name": "burin-and-wash",
+      "name": "specimen",
       "description": "旧博物图版的画法：细轮廓、顺形的刻线、点刻，薄薄一层淡彩。Engraved line and colour wash, in the way of old natural-history plates.",
-      "source": "./burin-and-wash",
+      "source": "./specimen",
       "strict": false,
       "license": "MIT",
       "skills": [
