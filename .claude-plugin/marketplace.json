@@ -1,0 +1,15 @@
+{
+  "name": "akira-atelier",
+  "owner": { "name": "Akira", "url": "https://github.com/marikagura" },
+  "metadata": { "description": "用代码画画的 skill，一套一种画法。Skills for painting in code, one way of painting each.", "version": "1.0.0" },
+  "plugins": [
+    {
+      "name": "tale-headpiece",
+      "description": "给故事画版头：两三样东西，厚油彩，直接落在书页上。Oil-painted headpieces for stories.",
+      "source": "./tale-headpiece",
+      "strict": false,
+      "license": "MIT",
+      "skills": ["./"]
+    }
+  ]
+}
