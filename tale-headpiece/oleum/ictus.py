@@ -189,7 +189,7 @@ def pinge(F, base, K=1.2, extra=(), seed=4, line=.55, blend=True, lume=2, sub=No
     笔触的粗细/长短默认按 config.BRUSH_SCALE 缩放（画布大小、最终显示多高换算出来的）；
     想在某一张里单独盖掉，直接传 scale=... 就行。
     """
-    kw.setdefault("scale", BRUSH_SCALE)
+    kw.setdefault("scale", BRUSH_SCALE); os.makedirs(os.path.dirname(os.path.abspath(base)), exist_ok=True)
     t = time.time(); c, al, lc, la = F.paint()
     if intra: d = ndi.distance_transform_edt(F.If != 0); F.If = np.where(d < intra * F.k, 0, F.If); F.brevis = 1.7
     S = ictus(F, seed, **kw) + lumen(F, seed + 1, each=lume, scale=kw.get("scale", 1.0)) + list(extra); S.sort(key=lambda s: s["z"]); im = oil(S, os.path.abspath(base + "-oil.png"), W, H, K)

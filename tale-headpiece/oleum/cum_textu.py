@@ -94,7 +94,7 @@ JS = "<script>for(const p of document.querySelectorAll('.p')){const t=p.querySel
 
 def liber(src, text, out, a):
     if not CHROME: raise RuntimeError("找不到 Chrome/Chromium，设 CHROME_BIN 指一个，或装一份headless 可用的 Chromium")
-    n, title, told, P = lege(text, a); im = Image.open(src).convert("RGBA"); orn = im.getchannel("A").getextrema()[0] < 9
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True); n, title, told, P = lege(text, a); im = Image.open(src).convert("RGBA"); orn = im.getchannel("A").getextrema()[0] < 9
     with tempfile.TemporaryDirectory() as d:
         im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 6 else 0).getbbox()) if orn else im; k = min(1, 1600 / im.width); im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS); im.save(d + "/v.png"); open(d + "/p.html", "w", encoding="utf-8").write(f"<!doctype html><meta charset=utf-8><style>{CSS}</style>" + "".join(pagina(d + "/v.png", orn, n, title, told, P, c, a.latin) for c in (DIES, NOX)) + JS)
         subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", f"--user-data-dir={d}/u", "--force-device-scale-factor=2", "--window-size=974,703", "--virtual-time-budget=5000", f"--screenshot={d}/s.png", fu(d + "/p.html")], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=90); Image.open(d + "/s.png").convert("RGB").save(out, quality=93)

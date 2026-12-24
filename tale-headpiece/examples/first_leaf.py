@@ -35,5 +35,6 @@ def build(M):
 
 if __name__ == "__main__":
     M = Manus(5); F = build(M); K = float(sys.argv[2])
+    os.makedirs(os.path.dirname(os.path.abspath(sys.argv[1])), exist_ok=True)
     if K <= 0: visus(F).save(sys.argv[1] + "-形.png")          # K 写 0：只看外形，几秒，不落笔
     else: pinge(F, sys.argv[1], K, extra=M.S, sub=umbra(K, [(400, 760, 792, 6, 60)]))
