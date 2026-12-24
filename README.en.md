@@ -8,7 +8,7 @@ Skills for painting in code, one way of painting each. For Claude Code; they als
 
 [![A storybook turns to a page and its headpiece is painted stroke by stroke](tale-headpiece/docs/demo/storybook.webp)](tale-headpiece/docs/demo/storybook.mp4)
 
-Small headpieces for stories. Two or three things in thick oil paint, set straight on the page, as if cut from an old plate book.
+Small oil paintings, as if cut from an old plate book. Thick paint with every stroke showing, a long Art Nouveau line, Rococo pink and gold. Wherever the story takes place, it borrows the old craft of that place.
 
 ![Six headpieces](tale-headpiece/docs/samples/six.jpg)
 

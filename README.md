@@ -8,7 +8,7 @@
 
 [![故事书翻到一页，版头一笔一笔画出来](tale-headpiece/docs/demo/storybook.webp)](tale-headpiece/docs/demo/storybook.mp4)
 
-给故事画的小版头。两三样东西，厚油彩，直接落在书页上，像从旧图册上剪下来的。
+像从旧图册上剪下来的小油画。厚油彩，一笔看得见一笔；新艺术的长弯线，洛可可的粉和金。故事在哪儿，就用哪儿的老手艺。
 
 ![六张版头](tale-headpiece/docs/samples/six.jpg)
 
