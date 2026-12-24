@@ -201,7 +201,7 @@ export function ribs({ spine, region, gap = 1.6, angle = 52, curl = 26, reach = 
 export function flatShadow(s, edge, { dx = 1.8, dy = 2.6, a = 1, seed = 5 } = {}) {
   const rings = Array.isArray(edge[0][0]) ? edge : [edge], shift = (k) => rings.map((r) => r.map(([x, y]) => [x + dx * k, y + dy * k]));
   for (const k of [1.35, 1, 0.6]) s.fill(shift(k), [alpha("#4A382A", 0.09 * a), alpha("#000000", 0.24 * a)], { m: ["multiply", "normal"] });
-  for (const r of shift(1.15)) s.lines(hatch({ region: r, gap: 1.35, tone: () => 0.62, w0: 0.12, w1: 0.56, th: 0.1, taper: 1.4, seed, wobble: 0.12 }), "line3", { v: "d", o: 0.7 * a });
+  s.lines(hatch({ region: shift(1.15), gap: 1.35, tone: () => 0.62, w0: 0.12, w1: 0.56, th: 0.1, taper: 1.4, seed, wobble: 0.12 }), "line3", { v: "d", o: 0.7 * a });
 }
 
 // ── 明暗：手上只有一个平面的形时，用这几样编出 tone(p) ──────────────────────────
