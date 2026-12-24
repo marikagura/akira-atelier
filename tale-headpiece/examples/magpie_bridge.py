@@ -8,7 +8,7 @@ import sys
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "oleum"))
-from corvus import *
+from ales import *
 
 materia("pica", "05060a 0a0c16 141a2c 243250 40567e 7e98c4 cfdcf0", ink="06070c", gloss=.20, lift=.0, soft=.5); materia("alba", "7a7c92 a8aabc d0d2dc eaebf0 f8f8fa ffffff ffffff", ink="4a4c60", gloss=.08, lift=.05, soft=.7)
 materia("prunus", "24140f 4a2c20 74493a 9c6c56 c49a80 e4c8b0 faeee0", ink="1e100c", gloss=.08)
@@ -19,7 +19,7 @@ CORP = [(34, -16), (22, -30), (4, -38), (-16, -37), (-35, -28), (-52, -10), (-70
 SVP = [(30, -15), (56, -13), (78, -4), (90, 5), (95, 14), (84, 12), (62, 8), (34, 7), (28, -4)]; INF = [(30, 5), (62, 9), (84, 13), (66, 19), (36, 20), (28, 14)]
 
 
-class Pica(Corvus):
+class Pica(Ales):
     def __init__(s, F, o, sc, flip, z, seed): super().__init__(F, o, sc, flip, z, seed); s.to = lambda p: s.o + np.asarray(p, float) * s.sc * [s.fl, 1]; s.inv = lambda X: (X - s.o) / (s.sc * np.array([s.fl, 1]))
 
     def alb(s, x, y):

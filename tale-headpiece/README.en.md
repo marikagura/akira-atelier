@@ -12,7 +12,7 @@ Click for the full film (one minute, silent): the book turns through five storie
 
 ## The style
 
-Small oil paintings, as if cut from an old plate book and laid on the page.
+Small oil paintings, like the plates in an old picture book, painted straight onto the page.
 
 The ground is always the same: thick oil paint with every stroke visible, the arrangement of old natural-history plates and jewellery catalogues, a long Art Nouveau line, Rococo pink and gold. The objects follow the story and borrow the old craft of wherever it takes place: Timurid star tiles for Samarkand, an Iranian rock-crystal inkwell for Kubla Khan, the magpies and plum branches of Chinese bird-and-flower painting for *The Magpie Bridge*. Each picture also hides one thing its story leaves unsaid. In that last one it is the gold star circling an empty point: both sides can see it, and neither has to look back.
 
@@ -31,7 +31,7 @@ This one came from a single line: "Paint a headpiece, the title is *Running Late
 - **Comes easily**: flowers, birds, insects, vessels, jewellery; things with a clear outline and detail worth looking at.
 - **Takes work**: people and faces, which it has painted least and which go wrong most easily. A bulky thing on its own looks heavy; stretch it out, or scatter something light around it.
 - **Not a fit**: full scenes with a background, photographic realism.
-- **Ready-made parts**: long leaves, ribbons, bows, keys, beads, shells, acanthus, a rose, a partridge, peacock feathers, a jade horse, a raven. Anything else has to be built.
+- **Ready-made parts**: long leaves, ribbons, bows, keys, beads, shells, acanthus, a rose, a partridge, peacock feathers, a jade horse. Anything else has to be built.
 
 ## Quick start
 

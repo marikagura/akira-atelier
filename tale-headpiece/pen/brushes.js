@@ -223,55 +223,6 @@ function brushes(ctx, W, H, rng) {
     hx.save(); hx.globalAlpha = 0.35; hx.fillStyle = grey(128); hx.fillRect(q.x, q.y, q.w, q.h); hx.restore();
   };
 
-  /**
-   * 照一张底稿画油画: 大笔铺满, 小笔只去细的地方, 笔顺着形走。
-   * src 是画好的 OffscreenCanvas (自己先平涂、渐变搭出明暗就行)。flow(x, y) 给了就按它的方向走, 不给就顺着边。
-   * detail 大一点, 小笔去得多。画完接着自己补眼睛、手、亮处, 再 impasto()。
-   */
-  const oilFrom = (src, { box, sizes = [54, 30, 17, 9.5, 5.5], flow = null, detail = 1, jit = 0.075, load = 1, scale = null } = {}) => {
-    const A = area(box), w = 640, h = Math.max(8, Math.round((w * A.h) / A.w)), sc = A.w / w, unit = scale ?? A.w / 1500;
-    const sx = new OffscreenCanvas(w, h).getContext("2d", { willReadFrequently: true });
-    const grab = (r) => { sx.clearRect(0, 0, w, h); sx.filter = r > 0.05 ? `blur(${r}px)` : "none"; sx.drawImage(src, 0, 0, w, h); sx.filter = "none"; return sx.getImageData(0, 0, w, h).data; };
-    const boxBlur = (F, r) => {
-      let a = F; const n = Math.max(1, Math.round(r));
-      for (let k = 0; k < 2; k++) {
-        const t = new Float32Array(w * h), o = new Float32Array(w * h);
-        for (let y = 0; y < h; y++) { let s = 0; for (let x = -n; x <= n; x++) s += a[y * w + clamp(x, 0, w - 1)]; for (let x = 0; x < w; x++) { t[y * w + x] = s / (2 * n + 1); s += a[y * w + clamp(x + n + 1, 0, w - 1)] - a[y * w + clamp(x - n, 0, w - 1)]; } }
-        for (let x = 0; x < w; x++) { let s = 0; for (let y = -n; y <= n; y++) s += t[clamp(y, 0, h - 1) * w + x]; for (let y = 0; y < h; y++) { o[y * w + x] = s / (2 * n + 1); s += t[clamp(y + n + 1, 0, h - 1) * w + x] - t[clamp(y - n, 0, h - 1) * w + x]; } }
-        a = o;
-      }
-      return a;
-    };
-    const lum = (d, i) => 0.3 * d[i] + 0.55 * d[i + 1] + 0.15 * d[i + 2], soft = grab(1.6), wide = grab(7);
-    const c2 = new Float32Array(w * h), s2 = new Float32Array(w * h), fine = new Float32Array(w * h);
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const n = y * w + x, i = n * 4, L = (p, q) => lum(soft, (clamp(q, 0, h - 1) * w + clamp(p, 0, w - 1)) * 4), dx = L(x + 1, y) - L(x - 1, y), dy = L(x, y + 1) - L(x, y - 1), g = Math.hypot(dx, dy), t = Math.atan2(dy, dx) + Math.PI / 2, d = (fbm(x / 130, y / 130, 2) - 0.5) * 2.4 + 0.2;
-      c2[n] = g * Math.cos(2 * t) + 0.35 * Math.cos(2 * d); s2[n] = g * Math.sin(2 * t) + 0.35 * Math.sin(2 * d);
-      fine[n] = Math.abs(soft[i] - wide[i]) + Math.abs(soft[i + 1] - wide[i + 1]) + Math.abs(soft[i + 2] - wide[i + 2]);
-    }
-    const C = boxBlur(c2, 6), S = boxBlur(s2, 6), D = boxBlur(fine, 1.6), cell = (x, y) => clamp(((y - A.y) / sc) | 0, 0, h - 1) * w + clamp(((x - A.x) / sc) | 0, 0, w - 1);
-    const dir = flow ?? ((x, y) => { const n = cell(x, y); return 0.5 * Math.atan2(S[n], C[n]); });
-    within(A, () => {
-      for (const size of sizes) {
-        const rad = size * unit, from = grab(size * 0.17), g = rad * 0.86, spots = [], need = size >= 25 ? -1 : 155 / size / detail, extra = size > 12 ? 0.1 : size > 7 ? 0.015 : 0;
-        for (let y = A.y - g; y < A.y + A.h + g; y += g) for (let x = A.x - g; x < A.x + A.w + g; x += g) spots.push([x + R(-0.5, 0.5) * g, y + R(-0.5, 0.5) * g]);
-        for (let i = spots.length - 1; i > 0; i--) { const j = (rng() * (i + 1)) | 0; [spots[i], spots[j]] = [spots[j], spots[i]]; }
-        for (const [x, y] of spots) {
-          const n = cell(x, y); if (D[n] <= need && rng() >= extra) continue;
-          const i = n * 4, l0 = lum(from, i), dark = 1 - l0 / 255, f = 1 + R(-1, 1) * 0.055, t = R(-1, 1) * (4 + 11 * dark), c = [from[i] * f + t, from[i + 1] * f - Math.abs(t) * 0.15, from[i + 2] * f - t * 0.8];
-          let px = x, py = y, a = dir(x, y) + (rng() < 0.5 ? Math.PI : 0) + R(-0.16, 0.16); const P = [[px, py]];
-          for (let k = 0; k < 7; k++) {
-            let q = dir(px, py); if (Math.cos(q - a) < 0) q += Math.PI;
-            a = Math.atan2(Math.sin(a) * 0.45 + Math.sin(q) * 0.55, Math.cos(a) * 0.45 + Math.cos(q) * 0.55); px += Math.cos(a) * rad * 1.05; py += Math.sin(a) * rad * 1.05;
-            if (k > 1 && Math.abs(lum(from, cell(px, py) * 4) - l0) > (size > 30 ? 46 : 20)) break;
-            P.push([px, py]);
-          }
-          oil(P, rad * R(0.85, 1.12), c, { jit, load: load * (0.8 + (0.25 * l0) / 255), dry: 0.12 });
-        }
-      }
-    });
-  };
-
   // ── 收尾: 一张画收一次, 落款之后收 ──
   const each = (box, f) => { const A = area(box), im = ctx.getImageData(A.x, A.y, A.w, A.h); f(im.data, A); ctx.putImageData(im, A.x, A.y); };
   const slope = (F, w, h, n, x, y, near, far) => {
@@ -323,7 +274,7 @@ function brushes(ctx, W, H, rng) {
 
   return {
     TAU, clamp, R, pick, hex, rgb, mix, smooth, gauss, noise, fbm, curve, path, spiral,
-    ground, within, fill, line, oil, oilFrom, knife, slab, wash, splash, ink, leaf, soften,
+    ground, within, fill, line, oil, knife, slab, wash, splash, ink, leaf, soften,
     impasto, gilt, paper, woodblock,
   };
 }
