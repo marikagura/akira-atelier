@@ -6,6 +6,10 @@
 
 Each headpiece holds two or three things, one of them doing something to another: two magpies face each other across a gap; a hawkmoth's tongue just reaches the nectar; steam from a bowl of soup drifts over and settles on a throne as a cloud. There is no background. Things sit directly on the page, most of the paper stays bare, and the picture is read together with the title and the text.
 
+[![A storybook turns to a page and its headpiece is painted stroke by stroke](docs/demo/storybook.webp)](docs/demo/storybook.mp4)
+
+Click for the full film (one minute, silent): the book turns through five stories, and each headpiece is painted on its page stroke by stroke. The strokes you see are the thousands the engine hands to the oil brush; the page turns and camera were made separately and are not part of this repository.
+
 ## The style
 
 Small oil paintings, as if cut from an old plate book and laid on the page.
@@ -59,6 +63,7 @@ oleum/            the painting engine: geometry, materials, animal/object parts,
 pen/              the oil-paint renderer: canvas brushes + headless-Chrome scheduling (Node)
 examples/         six complete, independently runnable examples, plus `first_leaf.py` (the shortest one, to copy from) and `size_demo_rose.py` (changing the canvas size)
 docs/samples/     finished examples, and comparisons across three canvas sizes
+docs/demo/        the film at the top of this page
 fonts/            optional: drop in your own .ttf files (see below)
 ```
 
