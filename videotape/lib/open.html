@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<!-- 点一下从脊滚到面，再点一下收回去。放进自己的网页：拿走 @property 到 .face 那几段样式、<button> 那一块、最底下一行脚本，图换成自己的地址。
+     --mm 是一毫米画成多大。壳是透明的，后面放什么都透得出来。 -->
+<style>
+  @property --o { syntax: "<number>"; inherits: true; initial-value: 0; }
+  .tape { --mm: min(3px, 100vw / 215); --o: 0; --a: calc(var(--o) * 90deg); position: relative; display: block; padding: 0; border: 0; background: none; cursor: pointer; width: calc(187 * var(--mm)); height: calc((103 * sin(var(--a)) + 25 * cos(var(--a)) * cos(var(--a))) * var(--mm)); perspective: calc(870 * var(--mm)); transition: --o 1.6s cubic-bezier(.62, .02, .2, 1), scale .25s; }
+  .tape[aria-expanded="true"] { --o: 1; }
+  .tape:active { scale: .985; }
+  .tape i { position: absolute; inset: 1.5%; border-radius: 3px; box-shadow: 0 calc(1.6 * var(--mm)) calc(4 * var(--mm)) rgb(0 0 0 / .32), 0 calc(.4 * var(--mm)) calc(1 * var(--mm)) rgb(0 0 0 / .24); }
+  .tape picture { position: absolute; left: 0; width: 100%; display: block; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  .tape img { display: block; width: 100%; height: 100%; -webkit-user-drag: none; }
+  .side { height: calc(25 * var(--mm)); bottom: calc(25 * (cos(var(--a)) - 1) * var(--mm)); transform-origin: 50% 0; transform: rotateX(calc(-1 * var(--a))); }
+  .face { height: calc(103 * var(--mm)); bottom: calc(25 * cos(var(--a)) * var(--mm)); transform-origin: 50% 100%; transform: rotateX(calc(90deg - var(--a))); }
+  @media (prefers-reduced-motion: reduce) { .tape { transition-duration: .01s; } }
+
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: linear-gradient(160deg, #cfc8be, #b1a89d); }
+  @media (prefers-color-scheme: dark) { body { background: linear-gradient(160deg, #26242a, #141317); } }
+</style>
+<button class="tape" aria-expanded="false" aria-label="{{title}}">
+  <i></i>
+  <picture class="side"><source srcset="tape-spine-dark.png" media="(prefers-color-scheme: dark)"><img src="tape-spine.png" alt=""></picture>
+  <picture class="face"><source srcset="tape-dark.png" media="(prefers-color-scheme: dark)"><img src="tape.png" alt=""></picture>
+</button>
+<script>for (const t of document.querySelectorAll(".tape")) t.onclick = () => t.setAttribute("aria-expanded", t.getAttribute("aria-expanded") !== "true");</script>

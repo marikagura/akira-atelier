@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Danse serpentine</title>
+<!-- 蛇舞，卢米埃尔，1897。整部片就是一匹转起来的绸子，所以只画那匹绸子：一笔 S，四周全空着。同一样东西五块纸上都在，大小、方向不一样。 -->
+<style>
+  :root { --paper: #fbf8f5; --ink: #3d211f; --mute: #97786c; }
+  section { background: var(--paper); color: var(--ink); }
+  .silk { mix-blend-mode: multiply; }
+  .name { font: italic 400 10mm/1 Didot, "Bodoni 72", "Bodoni MT", "Playfair Display", serif; white-space: nowrap; }
+  .small { font: 500 2.4mm/1 "Avenir Next", Avenir, "Segoe UI", "Noto Sans", sans-serif; letter-spacing: .6mm; color: var(--mute); white-space: nowrap; }
+
+  .sleeve .silk { left: 8.6mm; top: 17mm; width: 89mm; }
+  .sleeve .name { left: 9.5mm; top: 145mm; font-size: 14.2mm; line-height: .87; letter-spacing: -.1mm; }
+  .sleeve .small { right: 9.5mm; top: 147.4mm; text-align: right; line-height: 1.95; margin-right: -.6mm; }
+
+  .sleeve-spine .silk { left: 4.2mm; top: 9mm; width: 19.6mm; }
+  .sleeve-spine .name { left: 8.4mm; top: 47mm; font-size: 10.6mm; }
+  .sleeve-spine .small { left: 0; width: 100%; top: 180mm; text-align: center; text-indent: .6mm; }
+
+  .label .silk { left: 39.5mm; top: 15.4mm; width: 56mm; transform: translate(-50%, -50%) rotate(-90deg); }
+  .label .strip { left: 0; right: 0; bottom: 0; height: 10.6mm; background: rgb(253 250 247 / .88); }
+  .label .name { left: 3.6mm; bottom: 2.4mm; font-size: 6.1mm; }
+  .label .small { right: 3.2mm; bottom: 3.5mm; font-size: 2.1mm; }
+
+  .spine-label .silk { left: 15.4mm; top: 9.5mm; width: 12.6mm; transform: translate(-50%, -50%) rotate(-90deg); }
+  .spine-label .name { left: 31mm; top: 4.4mm; font-size: 9.6mm; }
+  .spine-label .small { right: 7.4mm; top: 8.3mm; }
+
+  .card .silk { right: 10mm; top: 8mm; width: 47mm; }
+  .card .name { left: 9.5mm; top: 9mm; font-size: 12mm; }
+  .card .small { left: 10mm; top: 27mm; line-height: 1.9; font-size: 2.7mm; letter-spacing: .35mm; }
+</style>
+
+<body data-shell="sea" data-seen="0.7">
+<section class="sleeve">
+  <img class="silk" src="silk.jpg" alt="">
+  <h1 class="name">Danse<br>serpentine</h1>
+  <p class="small">LUMIÈRE<br>1897</p>
+</section>
+
+<section class="sleeve-spine">
+  <img class="silk" src="silk.jpg" alt="">
+  <p class="name down">Danse serpentine</p>
+  <p class="small">1897</p>
+</section>
+
+<section class="label">
+  <img class="silk" src="silk.jpg" alt="">
+  <i class="strip"></i>
+  <p class="name">Danse serpentine</p>
+  <p class="small">1897</p>
+</section>
+
+<section class="spine-label">
+  <img class="silk" src="silk.jpg" alt="">
+  <p class="name">Danse serpentine</p>
+  <p class="small">LUMIÈRE · 1897</p>
+</section>
+
+<section class="card">
+  <p class="name">Danse serpentine</p>
+  <p class="small">Lumière · N° 765 · 1897<br>One dancer, one length of silk, under a minute.</p>
+  <img class="silk" src="silk.jpg" alt="">
+</section>
+</body>
+</html>

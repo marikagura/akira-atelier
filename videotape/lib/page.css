@@ -1,0 +1,18 @@
+/* 一页设计里的每一块纸。单位直接写毫米，尺寸在这里定死，画的人只管里面。 */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: none; }
+section { position: relative; overflow: hidden; margin: 0 0 6mm; background: #f4f0e8; color: #221f1d; line-height: 1; -webkit-font-smoothing: antialiased; }
+section > *, section .at { position: absolute; margin: 0; }
+section img { display: block; }
+.sleeve       { width: 107mm; height: 190.5mm; }   /* 纸套正面 */
+.sleeve-spine { width: 28mm;  height: 190.5mm; }   /* 纸套的脊，站在架上看的那一面 */
+.label        { width: 79mm;  height: 44mm; }      /* 带子面上那张标签 */
+.spine-label  { width: 146mm; height: 19mm; }      /* 带子脊上那一条，横着读 */
+.card         { width: 187mm; height: 80.5mm; }    /* 盒里那张索引卡 */
+
+.fill   { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }   /* 铺满一面的图 */
+.nowrap { white-space: nowrap; }
+.down   { writing-mode: vertical-rl; }                                       /* 从上往下：西文顺时针躺倒，中文直立 */
+.up     { writing-mode: vertical-rl; text-orientation: upright; }
+/* 纸的一点颗粒，盖在最上面：<i class="grain"></i> */
+.grain  { inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: .35; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 .9 0 0 0 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
