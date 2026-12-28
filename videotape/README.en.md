@@ -74,7 +74,7 @@ Eight ready colours, by name in `data-shell`, or any `#rrggbb`, like the bottom 
 | `examples/` | two designs: one object carried through all five pieces, and a home recording |
 | `scripts/` | `make.mjs` makes a set, `cut.mjs` samples colours, crops and lifts lettering, `shells.mjs` draws the colour chart |
 | `lib/` | paper sizes, compositing, driving the browser |
-| `plates/` | the rendered shells and light, nine images, two megabytes |
+| `plates/` | the rendered shells and light, nine images, two megabytes; `make/` holds the Blender scripts that build and render them, not needed for everyday use |
 
 ## License
 

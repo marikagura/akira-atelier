@@ -74,7 +74,7 @@ node scripts/make.mjs examples/danse-serpentine/design.html
 | `examples/` | 两套设计：一样东西画到底的，自己录的 |
 | `scripts/` | `make.mjs` 出一套，`cut.mjs` 量颜色、裁图、抠字，`shells.mjs` 出壳色表 |
 | `lib/` | 纸的尺寸、合成、开浏览器 |
-| `plates/` | 渲好的壳和光，九张图，两兆 |
+| `plates/` | 渲好的壳和光，九张图，两兆；`make/` 是搭它们、渲它们的 Blender 脚本，平常用不着 |
 
 ## 许可
 
