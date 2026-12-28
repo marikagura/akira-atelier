@@ -1,0 +1,90 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>点一下</title>
+<style>
+  body { margin: 0; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end;
+         background: #8d8783; font: 13px/2 -apple-system, "PingFang SC", sans-serif; color: #fff; }
+  figure { margin: 0; width: 669px; max-width: 100%; }
+  canvas { width: 100%; display: block; cursor: pointer; border-radius: 10px; }
+</style>
+<script>
+// render.py --act 把每一套动作的 json 填在下面这一行。接到自己的前端里，照这几十行写就行。
+const ACTS = /*ACTS*/[];
+
+const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+
+async function card(act) {
+  const [W, H] = act.card;
+  // 热气会冒出卡片上沿，画布往上多留一截
+  const head = Math.max(0, ...act.layers.flatMap(l => l.frames.flat().map(p => -p[1])));
+  const canvas = Object.assign(document.createElement("canvas"), { width: W, height: H + head });
+  const buffer = Object.assign(document.createElement("canvas"), { width: W, height: H + head });
+  const ctx = canvas.getContext("2d"), buf = buffer.getContext("2d");
+  const figure = document.body.appendChild(document.createElement("figure"));
+  figure.append(canvas, act.name);
+  const [plate, shadow, shade, ...sheets] = await Promise.all(
+    [act.plate, act.shadow, act.shade?.image, ...act.layers.map(l => l.image)].map(s => s && load(s)));
+
+  function draw(t) {                    // t：第几步，一步是六十分之一秒
+    const dim = act.dim ? act.dim[t] : 0;                 // 白天亮灯时纸压暗一点
+    ctx.fillStyle = `rgb(${act.paper.map(c => c * (1 - dim))})`;
+    ctx.fillRect(0, 0, W, H + head);
+    if (shade) {
+      const s = act.shade, i = Math.round(s.run[t]), [sw, sh] = s.size;
+      ctx.drawImage(shade, (i % s.cols) * sw, Math.floor(i / s.cols) * sh, sw, sh, 0, head, W, H);
+    } else ctx.drawImage(shadow, 0, head, W, H);
+    ctx.drawImage(plate, 0, head);
+    act.layers.forEach((l, n) => {
+      const r = l.run[t], i = l.soft ? Math.floor(r) : Math.round(r), f = l.soft ? r - i : 0;
+      buf.clearRect(0, 0, W, H + head);
+      buf.globalCompositeOperation = "lighter";           // 两格按份量相加，当中不会透一下
+      for (const [j, weight] of [[i, 1 - f], [i + 1, f]]) {
+        if (weight <= 0) continue;
+        buf.globalAlpha = weight;
+        for (const [x, y, w, h, u, v] of l.frames[j])
+          buf.drawImage(sheets[n], u, v, w / l.scale, h / l.scale, x, y + head, w, h);
+      }
+      ctx.drawImage(buffer, 0, 0);
+    });
+    if (act.beam) beam(t);
+  }
+
+  function beam(t) {                    // 几片一个套一个的扇形叠成一道软光
+    const { at: [x, y], turn, power } = act.beam, long = 1600 * W / 1338;
+    const rgb = act.paper[0] < 128 ? "255,214,176" : "255,248,236";
+    ctx.save();
+    ctx.translate(x, y + head);
+    ctx.rotate(turn[t]);
+    for (const half of [.016, .028, .043, .060, .082, .11]) {
+      const g = ctx.createLinearGradient(0, 0, long, 0);
+      g.addColorStop(0, `rgba(${rgb},0)`);
+      g.addColorStop(.025, `rgba(${rgb},${.17 * power[t]})`);
+      g.addColorStop(1, `rgba(${rgb},0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(long, -long * half);
+      ctx.lineTo(long, long * half);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  let playing = false;
+  canvas.onclick = () => {
+    if (playing) return;
+    playing = true;
+    let start;
+    requestAnimationFrame(function step(now) {
+      start ??= now;
+      const t = Math.min(act.ticks, Math.floor((now - start) * act.fps / 1000));
+      draw(t);
+      if (t < act.ticks) requestAnimationFrame(step); else playing = false;
+    });
+  };
+  draw(0);
+}
+
+addEventListener("DOMContentLoaded", () => ACTS.forEach(card));
+</script>
