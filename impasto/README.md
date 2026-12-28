@@ -47,7 +47,7 @@ open out/magpie_bridge.jpg                                   # 透明底的画�
 
 还需要一份 Chrome 或 Chromium（无头渲染用）。找不到的话用 `CHROME_BIN=/path/to/chrome` 指一个。
 
-`K` 是渲染倍率：`1` 几秒钟出一张看构图，`1.6` 是二十来秒的成稿。`examples/` 里六份脚本都能直接跑；想自己写，从 `first_leaf.py` 起手：三十来行，一片叶子一颗露水。
+`K` 是渲染倍率：`1` 几秒钟出一张看构图，`1.6` 是二十来秒的成稿。`examples/` 里的脚本都能直接跑；想自己写，从 `first_leaf.py` 起手：三十来行，一片叶子一颗露水。
 
 ## 它怎么画
 
@@ -61,7 +61,7 @@ open out/magpie_bridge.jpg                                   # 透明底的画�
 ```
 oleum/            画的「引擎」：几何、材质、动物/器物部件、渲染调用（Python）
 pen/              油画笔渲染器：canvas 笔刷 + 无头 Chrome 调度（Node）
-examples/         六份完整、可独立运行的示例；`first_leaf.py` 是起手的最短一份，`size_demo_rose.py` 演示换尺寸
+examples/         十份完整、可独立运行的示例；`first_leaf.py` 是起手的最短一份，`size_demo_rose.py` 演示换尺寸
 docs/samples/     示例的成稿，和三种画布尺寸的对照图
 docs/demo/        首页那支演示
 fonts/            可选：自己放 .ttf 字体（见下）
@@ -92,7 +92,7 @@ fonts/            可选：自己放 .ttf 字体（见下）
 
 注意：`BRUSH_SCALE` 只作用于曲面上生成的笔触；用 `Manus` 另外落的细笔（羽毛、细线、字）按写在程序里的宽度画，不随它缩放。
 
-`config.py` 调的是画布分辨率和笔触缩放，不是构图本身——`examples/` 里那六份跨度很宽的横幅构图（两头鲸隔海对唱、一条信封到卫星的长卷）是按横幅的宽高比手工摆的，换一个差异很大的宽高比（比如横幅改正方）通常需要重新摆放东西，就像 `size_demo_rose.py` 那样为目标画框专门写一版构图，而不是指望同一份构图在任何形状下都好看。
+`config.py` 调的是画布分辨率和笔触缩放，不是构图本身——`examples/` 里那些跨度很宽的横幅构图（两头鲸隔海对唱、一条信封到卫星的长卷）是按横幅的宽高比手工摆的，换一个差异很大的宽高比（比如横幅改正方）通常需要重新摆放东西，就像 `size_demo_rose.py` 那样为目标画框专门写一版构图，而不是指望同一份构图在任何形状下都好看。
 
 ## 跟文字放在一起看
 
@@ -114,7 +114,7 @@ python3 -I oleum/cum_textu.py out/magpie_bridge.png examples/sample-text.txt out
 | `SiyinSong-GB.ttf` / `FlyFlowerSong-GB.ttf` / `KeBenSong-Ext.ttf` | 中文正文、首字（有一个能找到就行） |
 | `MonsieurLaDoulaise-Regular.ttf` | 标题下的花体拉丁副题 |
 
-## 六份示例
+## 示例
 
 都在 `examples/`，讲的都是公开的事实或传说，可以直接跑、直接当模板改：
 
@@ -124,6 +124,10 @@ python3 -I oleum/cum_textu.py out/magpie_bridge.png examples/sample-text.txt out
 - `song_across_pacific.py` —— 座头鲸的歌隔着太平洋传递
 - `shrimp_to_sun.py` —— 鼓虾的气泡能有太阳表面那么热
 - `voyager_golden_record.py` —— 旅行者号金唱片，和录在上面的人类生理信号
+- `kubla_khan.py` —— 忽必烈汗：孔雀毛的笔插在水晶墨水瓶里，第三圈墨没合上
+- `cloud_on_the_throne.py` —— 有云：一碗烫汤的热气，在王座上坐成一朵云
+- `panettone.py` —— 帕内托内：出炉以后头朝下吊一整夜的圣诞面包
+- `running_late.py` —— 晚点：蜗牛趴在怀表的分针上，就是上面那张
 
 ## 给 agent 用
 

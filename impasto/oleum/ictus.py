@@ -171,7 +171,9 @@ def velum(F, tego, sh):
     """tego [(一串点, 半宽)]：这几道上头不描褐线。也可以直接给一张遮罩 (1 描，0 不描)。"""
     if isinstance(tego, np.ndarray): return tego[: sh[0], : sh[1]]
     m = Image.new("L", (sh[1], sh[0]), 255); d = ImageDraw.Draw(m)
-    for P, r in tego: d.line([tuple(np.asarray(v[:2], float) - F.box[:2]) for v in P], fill=0, width=int(2 * r + 3), joint="curve")
+    for P, r in tego:
+        d.line([tuple(np.asarray(v[:2], float) - F.box[:2]) for v in P], fill=0, width=int(2 * r + 3), joint="curve")
+        for v in P: c = np.asarray(v[:2], float) - F.box[:2]; d.ellipse([*(c - r - 1.5), *(c + r + 1.5)], fill=0)          # 两头和拐弯的地方都收圆
     return np.asarray(m) / 255.0
 
 

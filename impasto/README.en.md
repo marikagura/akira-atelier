@@ -47,7 +47,7 @@ open out/magpie_bridge.jpg                                   # transparent art c
 
 You'll also need a Chrome or Chromium install (for headless rendering). If it isn't found automatically, point `CHROME_BIN=/path/to/chrome` at one.
 
-`K` is the render multiplier: `1` gives you a composition check in seconds, `1.6` is a twenty-ish-second final pass. All six scripts in `examples/` run as-is; To write your own, start from `first_leaf.py`: some thirty lines, one leaf and one drop of dew.
+`K` is the render multiplier: `1` gives you a composition check in seconds, `1.6` is a twenty-ish-second final pass. The scripts in `examples/` all run as-is. To write your own, start from `first_leaf.py`: some thirty lines, one leaf and one drop of dew.
 
 ## How it paints
 
@@ -61,7 +61,7 @@ You'll also need a Chrome or Chromium install (for headless rendering). If it is
 ```
 oleum/            the painting engine: geometry, materials, animal/object parts, render calls (Python)
 pen/              the oil-paint renderer: canvas brushes + headless-Chrome scheduling (Node)
-examples/         six complete, independently runnable examples, plus `first_leaf.py` (the shortest one, to start from) and `size_demo_rose.py` (changing the canvas size)
+examples/         ten complete, independently runnable examples, plus `first_leaf.py` (the shortest one, to start from) and `size_demo_rose.py` (changing the canvas size)
 docs/samples/     finished examples, and comparisons across three canvas sizes
 docs/demo/        the film at the top of this page
 fonts/            optional: drop in your own .ttf files (see below)
@@ -114,7 +114,7 @@ Falls back to the system's default serif font with no layout changes. To get the
 | `SiyinSong-GB.ttf` / `FlyFlowerSong-GB.ttf` / `KeBenSong-Ext.ttf` | CJK body text and drop cap (any one found is used) |
 | `MonsieurLaDoulaise-Regular.ttf` | the cursive Latin subtitle under the title |
 
-## The six examples
+## The examples
 
 All in `examples/`, each about a public fact or legend, runnable and editable as a template:
 
@@ -124,6 +124,10 @@ All in `examples/`, each about a public fact or legend, runnable and editable as
 - `song_across_pacific.py` — a humpback whale's song carried across the Pacific
 - `shrimp_to_sun.py` — a pistol shrimp's snapping claw, whose collapsing bubble briefly reaches sun-surface temperatures
 - `voyager_golden_record.py` — the Voyager Golden Record, carrying a recording of human vital signs
+- `kubla_khan.py` — *Kubla Khan*: a peacock quill in a rock-crystal inkwell, and a third ring of ink that never closes
+- `cloud_on_the_throne.py` — the steam from a bowl of hot soup settles on a throne as a cloud
+- `panettone.py` — Christmas bread, hung upside down overnight as it comes out of the oven
+- `running_late.py` — the snail on the minute hand, shown above
 
 ## For agents
 
