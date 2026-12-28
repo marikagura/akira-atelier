@@ -8,7 +8,7 @@ One object on a sheet of paper. Light and shade come from line alone: thick in t
 
 <img src="docs/demo/six.webp" width="420" alt="A jar opens in the specimen cabinet and its plate is engraved line by line">
 
-A cabinet of specimens; one jar is picked, its plate is drawn on the spot, and then the next. The lines you see are the thousands in the drawing itself; the cabinet was made separately and is not part of this repository.
+A cabinet of specimens; one jar is picked, its plate is drawn on the spot, and then the next. The lines you see are the thousands in the drawing itself, and the six drawings are in `examples/cabinet/`; the cabinet was made separately and is not part of this repository.
 
 ## The style
 
@@ -67,7 +67,7 @@ One pebble, one stroke added at a time. The last row shows veins, single strokes
 |---|---|
 | `SKILL.md` | The steps, starting values, and a table for fixing what looks wrong |
 | `references/` | The sixteen strokes, and how to engrave sixteen materials |
-| `examples/` | Pebble, persimmon, sea snail, amethyst, ginkgo leaves, rabbit, brass hand bell, matchbox, teacup, candy jar |
+| `examples/` | Pebble, persimmon, sea snail, amethyst, ginkgo leaves, rabbit, brass hand bell, matchbox, teacup, candy jar; in `cabinet/`, the six from the film: a painted figurine, a round fan, a wax tablet, a pomander, a sprig of silk plum, an advent calendar |
 | `lib/` | Strokes, volumes, flat-faced solids, layers, SVG output |
 | `scripts/` | `draw.mjs` renders pieces, `chart.mjs` rebuilds the two images above |
 
