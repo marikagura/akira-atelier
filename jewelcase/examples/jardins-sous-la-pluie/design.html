@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Jardins sous la pluie</title>
+<!-- 雨中花园，德彪西。下雨的池面：天、花和柳树都倒在水里，雨点一圈圈推开，片名也浮在水上，跟着水纹弯。
+     画是逐点算出来的（圈波叠起来是起伏，起伏把倒影推歪），封面上的字先画在倒影里再一起推，所以字是图的一部分。 -->
+<style>
+  :root { --cream: #fff9f0; }
+  section { background: #9c97cb; color: var(--cream); }
+  .name { font: italic 400 7mm/1 Cochin, "Hoefler Text", "Garamond", "EB Garamond", serif; white-space: nowrap; }
+  .caps { font: 400 2.6mm/1 Cochin, "Hoefler Text", "Garamond", "EB Garamond", serif; white-space: nowrap; }
+
+  .spine .name { left: 5mm; top: 1.4mm; font-size: 6.9mm; }
+  .spine .caps { right: 5mm; top: 3.8mm; letter-spacing: .62mm; margin-right: -.62mm; }
+
+  .back .art { left: 0; top: -9mm; width: 139.2mm; }
+  .back .veil { inset: 0; background: linear-gradient(90deg, rgb(74 72 130 / .22), rgb(74 72 130 / .05) 75%); }
+  .back .song { left: 12mm; right: 11mm; height: 18.4mm; }
+  .back .song > * { position: absolute; margin: 0; }
+  .back .song .name { left: 0; top: 0; font-size: 7.4mm; }
+  .back .song .zh { left: .4mm; top: 9mm; font: 400 2.7mm/1 "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif; letter-spacing: .55mm; opacity: .92; }
+  .back .song .caps { right: 0; top: 2.9mm; font-size: 3.4mm; letter-spacing: .35mm; }
+</style>
+
+<body>
+<section class="cover"><img class="fill" src="cover.jpg" alt="Claude Debussy, Jardins sous la pluie"></section>
+
+<section class="spine">
+  <img class="fill" src="spine.jpg" alt="">
+  <p class="name">Jardins sous la pluie</p>
+  <p class="caps">CLAUDE DEBUSSY</p>
+</section>
+
+<section class="tray"><img class="fill" src="tray.jpg" alt=""></section>
+
+<section class="back">
+  <img class="art" src="back.jpg" alt="">
+  <i class="veil"></i>
+  <div class="song" style="top:17mm"><p class="name">Jardins sous la pluie</p><p class="zh">雨中花园</p><p class="caps">1903</p></div>
+  <div class="song" style="top:35.4mm"><p class="name">Reflets dans l’eau</p><p class="zh">水中倒影</p><p class="caps">1905</p></div>
+  <div class="song" style="top:53.8mm"><p class="name">Il pleure dans mon cœur</p><p class="zh">泪洒在我心里</p><p class="caps">1887</p></div>
+  <div class="song" style="top:72.2mm"><p class="name">Brouillards</p><p class="zh">雾</p><p class="caps">1913</p></div>
+  <div class="song" style="top:90.6mm"><p class="name">Pour remercier la pluie au matin</p><p class="zh">谢谢早晨的雨</p><p class="caps">1914</p></div>
+</section>
+</body>
+</html>

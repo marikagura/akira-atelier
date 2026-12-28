@@ -1,0 +1,16 @@
+/* 一页设计里的每一块纸。单位直接写毫米，尺寸在这里定死，画的人只管里面。 */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: none; }
+section { position: relative; overflow: hidden; margin: 0 0 6mm; background: #f4f0e8; color: #221f1d; line-height: 1; -webkit-font-smoothing: antialiased; }
+section > *, section .at { position: absolute; margin: 0; }
+section img { display: block; }
+.cover { width: 120mm;   height: 120mm; }     /* 小册子的封面 */
+.spine { width: 115mm;   height: 10mm; }      /* 脊，横着读，盒顶在左 */
+.back  { width: 139.2mm; height: 118.2mm; }   /* 背面 */
+.tray  { width: 14.8mm;  height: 114.2mm; }   /* 正面最左边、合页底下透出来的那一条；不写就用脊的颜色 */
+
+.fill   { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }   /* 铺满一面的图 */
+.nowrap { white-space: nowrap; }
+.down   { writing-mode: vertical-rl; }                                       /* 从上往下：西文顺时针躺倒，中文直立 */
+/* 纸的一点颗粒，盖在最上面：<i class="grain"></i> */
+.grain  { inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: .35; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 .9 0 0 0 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }

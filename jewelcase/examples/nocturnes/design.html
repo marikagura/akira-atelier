@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Nocturnes</title>
+<!-- 夜曲，肖邦。夜里的海，一条月光。海是逐点算的：七十来道波叠成海面，每一点顺着视线照天上看。
+     片名当成海平线上一排灯，跟月亮一起算进去，所以水里也有它一点碎光。背面低头看近处的水，字排在暗的那一边。 -->
+<style>
+  :root { --moon: #eef0f2; --night: #0e1626; }
+  section { background: var(--night); color: var(--moon); font-family: Optima, Candara, "Noto Sans", sans-serif; }
+
+  .cover .who { left: 12.6mm; top: 12mm; font-size: 2.9mm; letter-spacing: 1mm; }
+
+  .spine .art { left: 0; top: -92mm; width: 205mm; }
+  .spine .name { left: 5mm; top: 2.5mm; font-size: 5.4mm; letter-spacing: .75mm; }
+  .spine .who { right: 5mm; top: 3.9mm; font-size: 2.6mm; letter-spacing: .8mm; margin-right: -.8mm; }
+
+  .back .art { left: 0; top: -12mm; width: 139.2mm; }
+  .back .veil { inset: 0; background: linear-gradient(90deg, rgb(8 13 24 / .55), rgb(8 13 24 / 0) 62%); }
+  .back .list { left: 13mm; top: 24mm; border-spacing: 0; }
+  .back .list td { padding: 0 0 7.4mm; vertical-align: baseline; white-space: nowrap; }
+  .back .list td:first-child { font-size: 2.7mm; letter-spacing: .4mm; opacity: .72; padding-right: 7mm; }
+  .back .list td:last-child { font-size: 5mm; letter-spacing: .25mm; }
+  .back .who { left: 13mm; bottom: 10mm; font-size: 2.7mm; letter-spacing: 1mm; opacity: .8; }
+</style>
+
+<body>
+<section class="cover">
+  <img class="fill" src="cover.jpg" alt="Nocturnes">
+  <p class="who">CHOPIN</p>
+</section>
+
+<section class="spine">
+  <img class="art" src="back.jpg" alt="">
+  <p class="name">Nocturnes</p>
+  <p class="who">CHOPIN</p>
+</section>
+
+<section class="tray"><img class="fill" src="tray.jpg" alt=""></section>
+
+<section class="back">
+  <img class="art" src="back.jpg" alt="">
+  <i class="veil"></i>
+  <table class="list">
+    <tr><td>Op. 9 No. 2</td><td>E-flat major</td></tr>
+    <tr><td>Op. 15 No. 2</td><td>F-sharp major</td></tr>
+    <tr><td>Op. 27 No. 2</td><td>D-flat major</td></tr>
+    <tr><td>Op. 48 No. 1</td><td>C minor</td></tr>
+    <tr><td>Op. 62 No. 1</td><td>B major</td></tr>
+  </table>
+  <p class="who">CHOPIN</p>
+</section>
+</body>
+</html>
