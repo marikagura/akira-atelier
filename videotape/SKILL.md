@@ -193,5 +193,5 @@ node <skill 目录>/scripts/cut.mjs 字.jpg --box x,y,宽,高 --lift dark --out 
 
 ## 往下看
 
-- `examples/`：`danse-serpentine` 一样东西画到底；`fireworks` 自己录的
+- `examples/`：`danse-serpentine` 一样东西画到底；`fireworks` 自己录的。两张画都是算出来的，程序是各自的 `paint.py`：布怎么转、火星怎么撒，要画这一类东西从那里起手
 - `lib/compose.js`：带卷、标签、光怎么合起来；要把它搬进自己的程序，从这里拿

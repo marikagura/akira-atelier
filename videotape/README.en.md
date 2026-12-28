@@ -12,7 +12,7 @@ The animation shows where it comes from: the shell was modelled and rendered in 
 
 ![Two examples](assets/examples.jpg)
 
-The pictures in these two were made in code by Claude: the length of silk comes from a cloth simulation, and the fireworks were computed point by point. No image generator and no traced picture was used.
+The pictures in these two were made in code by Claude: the length of silk comes from a cloth simulation, and the fireworks were computed point by point. No image generator and no traced picture was used. The program that paints each one is in its folder, `paint.py`.
 
 ## With your AI
 
