@@ -152,5 +152,5 @@ node <skill 目录>/scripts/cut.mjs 图.jpg --box x,y,宽,高 --width 1440 --out
 
 ## 往下看
 
-- `examples/`：`jardins-sous-la-pluie` 盘名写在水里；`nocturnes` 正面背面两个角度看同一片海
+- `examples/`：`jardins-sous-la-pluie` 盘名写在水里；`nocturnes` 正面背面两个角度看同一片海。两张画都是算出来的，程序是各自的 `paint.py`：水面怎么照见天，要画水从那里起手
 - `lib/compose.js`：盒子、反光、亮边怎么合起来；要把它搬进自己的程序，从这里拿

@@ -12,7 +12,7 @@ The animation shows where it comes from: the case was modelled and rendered in B
 
 ![Two examples](assets/examples.jpg)
 
-The pictures in these two were made in code by Claude: a pond in the rain and a sea at night, each computed point by point from the way water reflects the sky. No image generator and no traced picture was used.
+The pictures in these two were made in code by Claude: a pond in the rain and a sea at night, each computed point by point from the way water reflects the sky. No image generator and no traced picture was used. The program that paints each one is in its folder, `paint.py`.
 
 ## With your AI
 
