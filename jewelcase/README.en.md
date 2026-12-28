@@ -60,7 +60,7 @@ For a new case, copy a folder from `examples/` and edit it: three `<section>`s, 
 | `examples/` | two cases: a title written in the water, and one sea seen from two angles |
 | `scripts/` | `make.mjs` makes a case, `cut.mjs` samples colours, crops and lifts lettering |
 | `lib/` | paper sizes, compositing, driving the browser |
-| `plates/` | the light on the case, one image |
+| `plates/` | the light on the case, one image; `make/` holds the Blender scripts that build and render it, not needed for everyday use |
 
 ## License
 

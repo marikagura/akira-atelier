@@ -60,7 +60,7 @@ node scripts/make.mjs examples/nocturnes/design.html
 | `examples/` | 两只：盘名写在水里的，正面背面两个角度看同一片海的 |
 | `scripts/` | `make.mjs` 出一只，`cut.mjs` 量颜色、裁图、抠字 |
 | `lib/` | 纸的尺寸、合成、开浏览器 |
-| `plates/` | 盒子的光，一张图 |
+| `plates/` | 盒子的光，一张图；`make/` 是搭它、渲它的 Blender 脚本，平常用不着 |
 
 ## 许可
 
